@@ -113,6 +113,7 @@ h1 {
 
 .answ {
     transform: translateY(200px);
+    position: absolute !important;
 }
 
 .show-que {
@@ -166,6 +167,7 @@ button {
     transition: all 0.2s ease;
     color: #333;
     background: #f0f0f0;
+    transition: all ease ease-in-out;
 }
 
 button:hover {
@@ -175,6 +177,12 @@ button:hover {
 
 button:active {
     transform: translateY(0);
+}
+
+button:disabled {
+    background: #ccc;
+    opacity: 20%;
+    
 }
 
 #prev,

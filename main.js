@@ -9,7 +9,7 @@ const refs = {
     answer: document.querySelector("#answer"),
     progress: document.querySelector("#progress"),
     track: document.querySelector("#track"),
-    queCard: document.querySelector(".que-card"),
+    card: document.querySelector("#card"),
   },
   actions: {
     prev: document.querySelector("#prev"),
@@ -70,24 +70,68 @@ const cards = [
   },
 ];
 
+console.log(cards.length);
+
 refs.elements.total.textContent = cards.length;
 
 refs.elements.progress.style.width = "0%";
 
+function quez() {
+  let currentIndex = 0;
 
+  function updCatds() {
+    refs.elements.question.firstElementChild.textContent = `${cards[currentIndex].question}`;
+  refs.elements.answer.firstElementChild.textContent = `${cards[currentIndex].answer}`;
+  } 
 
-const showAnswer = () => {
- 
+  updCatds()
+
+  const showAnswer = () => {
     refs.elements.question.classList.toggle("show-answer");
     refs.elements.answer.classList.toggle("show-que");
+  };
+
+  const nextQue = () => {
+    if (currentIndex === cards.length - 1) {
+      refs.actions.next.setAttribute("disabled", true);
+      return
+    }
+
+    if (currentIndex > 0) {
+      refs.actions.prev.removeAttribute("disabled");
+    }
+
+    currentIndex++;
+
+    console.log(currentIndex);
+    updCatds()
+   
+  };
+
+  const prevQue = () => {
   
-};
+    if(currentIndex === 0)  {
+      refs.actions.prev.setAttribute("disabled", true);
+      return
+    }
+    if(currentIndex > 0)  {
+      refs.actions.prev.removeAttribute("disabled");
+      currentIndex--;
+    }
+    updCatds()
+   
+
+    console.log(currentIndex);
+  };
 
 
+  refs.actions.showAnswer.addEventListener("click", showAnswer);
+  refs.actions.next.addEventListener("click", nextQue);
+  refs.actions.prev.addEventListener("click", prevQue);
 
+  
 
-refs.actions.showAnswer.addEventListener("click", showAnswer);
+  console.log(refs.elements.question.firstElementChild.textContent);
+}
 
-
-
-
+quez();
